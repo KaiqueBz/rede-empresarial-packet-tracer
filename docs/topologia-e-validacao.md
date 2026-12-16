@@ -21,4 +21,4 @@ Cada unidade tem dois switches de acesso, um roteador e um ponto de acesso. A si
 3. Verificar a rota de ida e de retorno até o servidor web.
 4. Validar HTTP e uma troca de e-mails fictícios de ponta a ponta.
 
-Esse roteiro não é um relatório de testes executados. O cenário é acadêmico e fictício. A versão documental não inclui a simulação executável.
+Esse roteiro não é um relatório de testes executados. O cenário é acadêmico e fictício. Use o [arquivo de simulação](../rede-empresarial.pkt) para repetir as verificações no Cisco Packet Tracer.
