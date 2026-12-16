@@ -25,6 +25,6 @@ O teste confirma o caminho a partir da estação usada na demonstração. Não c
 
 ## Como reproduzir
 
-Com a topologia aberta no Cisco Packet Tracer, confira IP, máscara, gateway e DNS de uma estação da Filial 2. Teste primeiro os três servidores por IP. Use `tracert` para identificar o caminho até o servidor web e teste a resolução por nome separadamente.
+Baixe [rede-empresarial.pkt](rede-empresarial.pkt) e abra o arquivo no Cisco Packet Tracer. Confira IP, máscara, gateway e DNS de uma estação da Filial 2. Teste primeiro os três servidores por IP. Use `tracert` para identificar o caminho até o servidor web e teste a resolução por nome separadamente.
 
-**Escopo deste repositório:** documentação técnica pública do projeto em equipe. O arquivo `.pkt` não acompanha esta versão; sem ele, os passos acima são um roteiro, não uma simulação pronta para rodar.
+**Escopo deste repositório:** documentação técnica e arquivo de simulação fornecido pelo autor para o projeto acadêmico em equipe. Os resultados descritos vieram da demonstração apresentada pela equipe; esta cópia não foi reexecutada no Packet Tracer após o upload.
