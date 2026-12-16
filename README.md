@@ -1,15 +1,30 @@
 # Rede empresarial no Cisco Packet Tracer
 
-Projeto acadêmico em equipe de Engenharia de Software. A simulação representa uma matriz e três filiais, com 120 estações previstas, quatro roteadores e três servidores centralizados. O objetivo foi separar os setores em VLANs sem perder a comunicação entre as unidades.
+Projeto acadêmico em equipe de Engenharia de Software. O cenário simula **uma matriz e três filiais**, com 120 estações previstas, quatro roteadores e três servidores centralizados. O desafio foi manter os setores separados na rede local e, ainda assim, permitir que as filiais acessassem os serviços da matriz.
 
-## Decisões do projeto
+## Topologia
 
-- Quatro VLANs por unidade: administrativo, operação, TI e IoT. Portas de acesso conectam os dispositivos, e enlaces tronco 802.1Q carregam as VLANs até o roteador.
-- Sub-redes IPv4 /24 para as redes locais e /30 para os enlaces WAN ponto a ponto. O DHCP é distribuído por unidade.
-- A matriz concentra DNS, web e e-mail. As filiais têm rota padrão para a matriz, com rotas de retorno para as redes de cada filial.
+```mermaid
+flowchart TD
+    M["Matriz: DNS, web e e-mail"]
+    M ---|WAN /30| F1["Filial 1"]
+    M ---|WAN /30| F2["Filial 2"]
+    M ---|WAN /30| F3["Filial 3"]
+```
 
-## O que foi verificado
+Cada unidade tem quatro VLANs em redes IPv4 `/24`: administrativo, operação, TI e IoT. O DHCP local fornece os parâmetros de rede. Os enlaces WAN usam `/30`, com dois endereços utilizáveis por enlace. O roteamento entre unidades é estático: as filiais apontam para a matriz, que mantém rotas de retorno.
 
-Na demonstração, uma estação da filial 2 alcançou três servidores da matriz. O `tracert` até o servidor web mostrou três saltos: gateway da filial, roteador da matriz e destino. Isso não valida todos os fluxos, nem representa uma implantação real.
+## O que verificamos na demonstração
 
-A [nota técnica](docs/topologia-e-validacao.md) separa os resultados observados das verificações que ainda faltam. Esta versão é documental: não inclui o arquivo `.pkt`.
+| Verificação | Resultado registrado |
+| --- | --- |
+| Estação da Filial 2 até os três servidores da matriz | A estação alcançou os três endereços IP |
+| `tracert` até o servidor web | Três saltos: gateway da filial, roteador da matriz e destino |
+
+O teste confirma o caminho a partir da estação usada na demonstração. Não comprova que todas as VLANs e filiais foram testadas, nem que DNS, web e e-mail funcionaram de ponta a ponta. A [nota técnica](docs/topologia-e-validacao.md) separa a evidência do roteiro de revisão.
+
+## Como reproduzir
+
+Com a topologia aberta no Cisco Packet Tracer, confira IP, máscara, gateway e DNS de uma estação da Filial 2. Teste primeiro os três servidores por IP. Use `tracert` para identificar o caminho até o servidor web e teste a resolução por nome separadamente.
+
+**Escopo deste repositório:** documentação técnica pública do projeto em equipe. O arquivo `.pkt` não acompanha esta versão; sem ele, os passos acima são um roteiro, não uma simulação pronta para rodar.
